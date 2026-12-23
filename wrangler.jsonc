@@ -1,0 +1,9 @@
+{
+  // Publica a pasta dist como site estático no Cloudflare Workers
+  "name": "alemaogames",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
