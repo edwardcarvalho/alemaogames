@@ -3,7 +3,7 @@
 Site de divulgação em Astro: uma página estática, em português do Brasil.
 
 - `npm install` e `npm run build`: gera o site em `dist/`
-- `npm run imagens`: refaz a ilustração, a imagem de partilha e o ícone iOS
+- `npm run imagens`: refaz a ilustração, a imagem de partilha, o ícone iOS e a arte para redes sociais (`marca/arte-instagram.png`)
 
 ## Alterar dados
 

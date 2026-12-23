@@ -6,12 +6,12 @@ import logo from '../assets/logo.svg?raw';
 import consoles from '../assets/consoles.svg?raw';
 import { EMAIL, FACEBOOK, INSTAGRAM, NOME, PRODUTOS, RAIO_KM, SITE, TELEFONE_VISIVEL, WHATSAPP, linkWhatsApp } from '../config';
 
-const titulo = `Compra, venda e troca de videogames usados em SP | ${NOME}`;
-const descricao = `Compre, venda ou troque consoles e jogos usados de PlayStation e Xbox em São Paulo. Atendimento pelo WhatsApp e entrega em mãos até ${RAIO_KM} km da capital.`;
+const titulo = `Compra, venda e troca de videogames seminovos em SP | ${NOME}`;
+const descricao = `Compre, venda ou troque consoles e jogos seminovos de PlayStation e Xbox em São Paulo. Atendimento pelo WhatsApp e entrega em mãos até ${RAIO_KM} km da capital.`;
 
 const acoes = [
-  { nome: 'Vender', texto: 'Tem um console ou jogos parados? Mande o modelo e algumas fotos e receba uma proposta.', chamada: 'Quero vender', msg: 'Olá! Quero vender um console ou jogo usado. O modelo é: ' },
-  { nome: 'Comprar', texto: 'Diga qual console ou jogo procura e veja o que temos disponível.', chamada: 'Quero comprar', msg: 'Olá! Quero comprar um console ou jogo usado. Estou procurando: ' },
+  { nome: 'Vender', texto: 'Tem um console ou jogos parados? Mande o modelo e algumas fotos e receba uma proposta.', chamada: 'Quero vender', msg: 'Olá! Quero vender um console ou jogo seminovo. O modelo é: ' },
+  { nome: 'Comprar', texto: 'Diga qual console ou jogo procura e veja o que temos disponível.', chamada: 'Quero comprar', msg: 'Olá! Quero comprar um console ou jogo seminovo. Estou procurando: ' },
   { nome: 'Trocar', texto: 'Use o que você já tem como parte do negócio e leve outro console ou jogo.', chamada: 'Quero trocar', msg: 'Olá! Quero fazer uma troca. Tenho: ' },
 ];
 const passos = [
@@ -24,7 +24,7 @@ const duvidas = [
   ['A Tatame Games tem loja física?', 'Não. O atendimento é só online, e a entrega é feita em mãos, pessoalmente.'],
   ['Quais regiões vocês atendem?', `A cidade de São Paulo e os municípios em um raio de ${RAIO_KM} km da capital.`],
   ['Vocês compram console com defeito?', 'Não. Trabalhamos somente com consoles e jogos em perfeito funcionamento.'],
-  ['Como saber quanto vale o meu videogame usado?', 'Mande pelo WhatsApp o modelo, fotos e o que acompanha o console. O valor depende do modelo e do estado de conservação.'],
+  ['Como saber quanto vale o meu videogame seminovo?', 'Mande pelo WhatsApp o modelo, fotos e o que acompanha o console. O valor depende do modelo e do estado de conservação.'],
 ];
 
 const dados = {
@@ -60,7 +60,7 @@ const geral = linkWhatsApp('Olá! Vim pelo site da Tatame Games.');
   <main id="conteudo">
     <section class="abertura largura">
       <div>
-        <h1><em>Compra, venda e troca</em> de videogames usados em São Paulo</h1>
+        <h1><em>Compra, venda e troca</em> de videogames seminovos em São Paulo</h1>
         <p class="resumo">Consoles e jogos de PlayStation e Xbox em perfeito funcionamento, com entrega em mãos.</p>
         <div class="acoes">
           <a class="botao botao-zap" href={geral}><IconeWhatsApp />Chamar no WhatsApp</a>
@@ -93,7 +93,7 @@ const geral = linkWhatsApp('Olá! Vim pelo site da Tatame Games.');
           </div>
         ))}
       </div>
-      <p>Todos usados e em perfeito funcionamento. Não trabalhamos com produtos com defeito.</p>
+      <p>Todos seminovos e em perfeito funcionamento. Não trabalhamos com produtos com defeito.</p>
     </section>
 
     <section id="como-funciona" class="largura" aria-labelledby="t-como">
