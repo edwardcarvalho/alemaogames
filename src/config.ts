@@ -25,7 +25,7 @@ export const INSTAGRAM = '';
 export const FACEBOOK = '';
 
 /** Crédito no rodapé. Com link vazio, aparece só o nome. */
-export const CREDITO = { nome: 'PrimeStudio', link: '' };
+export const CREDITO = { nome: 'PrimeStudio', link: 'https://www.primestudio.pt/' };
 
 export const PRODUTOS = [
   { marca: 'PlayStation', cor: 'ciano', itens: ['PlayStation 5', 'PlayStation 4', 'PlayStation 3', 'PlayStation 2', 'Jogos de PS5, PS4, PS3 e PS2'] },
