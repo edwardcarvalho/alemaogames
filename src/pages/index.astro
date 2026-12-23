@@ -4,7 +4,7 @@ import Formulario from '../components/Formulario.astro';
 import IconeWhatsApp from '../components/IconeWhatsApp.astro';
 import logo from '../assets/logo.svg?raw';
 import consoles from '../assets/consoles.svg?raw';
-import { EMAIL, FACEBOOK, INSTAGRAM, NOME, PRODUTOS, RAIO_KM, SITE, TELEFONE_VISIVEL, WHATSAPP, linkWhatsApp } from '../config';
+import { CREDITO, EMAIL, FACEBOOK, INSTAGRAM, NOME, PRODUTOS, RAIO_KM, SITE, TELEFONE_VISIVEL, WHATSAPP, linkWhatsApp } from '../config';
 
 const titulo = `Compra, venda e troca de videogames seminovos em SP | ${NOME}`;
 const descricao = `Compre, venda ou troque consoles e jogos seminovos de PlayStation e Xbox em São Paulo. Atendimento pelo WhatsApp e entrega em mãos até ${RAIO_KM} km da capital.`;
@@ -154,6 +154,7 @@ const geral = linkWhatsApp('Olá! Vim pelo site da Tatame Games.');
         </p>
       )}
       <p class="nota">{NOME} é um negócio independente, sem vínculo com a Sony ou a Microsoft. PlayStation e Xbox são marcas de seus respectivos donos.</p>
+      <p class="nota"><span lang="en">Powered by</span> {CREDITO.link ? <a href={CREDITO.link}>{CREDITO.nome}</a> : <strong>{CREDITO.nome}</strong>}</p>
     </div>
   </footer>
 
