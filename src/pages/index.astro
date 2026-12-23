@@ -1,0 +1,161 @@
+---
+import Base from '../layouts/Base.astro';
+import Formulario from '../components/Formulario.astro';
+import IconeWhatsApp from '../components/IconeWhatsApp.astro';
+import logo from '../assets/logo.svg?raw';
+import consoles from '../assets/consoles.svg?raw';
+import { EMAIL, FACEBOOK, INSTAGRAM, NOME, PRODUTOS, RAIO_KM, SITE, TELEFONE_VISIVEL, WHATSAPP, linkWhatsApp } from '../config';
+
+const titulo = `Compra, venda e troca de videogames usados em SP | ${NOME}`;
+const descricao = `Compre, venda ou troque consoles e jogos usados de PlayStation e Xbox em São Paulo. Atendimento pelo WhatsApp e entrega em mãos até ${RAIO_KM} km da capital.`;
+
+const acoes = [
+  { nome: 'Vender', texto: 'Tem um console ou jogos parados? Mande o modelo e algumas fotos e receba uma proposta.', chamada: 'Quero vender', msg: 'Olá! Quero vender um console ou jogo usado. O modelo é: ' },
+  { nome: 'Comprar', texto: 'Diga qual console ou jogo procura e veja o que temos disponível.', chamada: 'Quero comprar', msg: 'Olá! Quero comprar um console ou jogo usado. Estou procurando: ' },
+  { nome: 'Trocar', texto: 'Use o que você já tem como parte do negócio e leve outro console ou jogo.', chamada: 'Quero trocar', msg: 'Olá! Quero fazer uma troca. Tenho: ' },
+];
+const passos = [
+  ['Chame no WhatsApp', 'Conte o que quer comprar, vender ou trocar. Se for vender ou trocar, mande fotos.'],
+  ['Combine o negócio', 'Acertamos valor, local e horário na própria conversa.'],
+  ['Receba em mãos', 'A entrega é feita pessoalmente, no ponto combinado.'],
+];
+const cidades = ['Guarulhos', 'Osasco', 'Barueri', 'Carapicuíba', 'Cotia', 'Taboão da Serra', 'Embu das Artes', 'Santo André', 'São Bernardo do Campo', 'São Caetano do Sul', 'Diadema', 'Mauá', 'Itaquaquecetuba', 'Suzano', 'Mogi das Cruzes', 'Jundiaí'];
+const duvidas = [
+  ['A Tatame Games tem loja física?', 'Não. O atendimento é só online, e a entrega é feita em mãos, pessoalmente.'],
+  ['Quais regiões vocês atendem?', `A cidade de São Paulo e os municípios em um raio de ${RAIO_KM} km da capital.`],
+  ['Vocês compram console com defeito?', 'Não. Trabalhamos somente com consoles e jogos em perfeito funcionamento.'],
+  ['Como saber quanto vale o meu videogame usado?', 'Mande pelo WhatsApp o modelo, fotos e o que acompanha o console. O valor depende do modelo e do estado de conservação.'],
+];
+
+const dados = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${SITE}/#site`, url: `${SITE}/`, name: NOME, inLanguage: 'pt-BR', publisher: { '@id': `${SITE}/#empresa` } },
+    {
+      '@type': 'OnlineStore', '@id': `${SITE}/#empresa`, name: NOME, url: `${SITE}/`, description: descricao,
+      logo: `${SITE}/apple-touch-icon.png`, image: `${SITE}/og.png`, email: EMAIL, telephone: `+${WHATSAPP}`,
+      contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: `+${WHATSAPP}`, email: EMAIL, availableLanguage: 'pt-BR' },
+      areaServed: [
+        { '@type': 'City', name: 'São Paulo', containedInPlace: { '@type': 'State', name: 'São Paulo' } },
+        { '@type': 'GeoCircle', geoMidpoint: { '@type': 'GeoCoordinates', latitude: -23.5505, longitude: -46.6333 }, geoRadius: RAIO_KM * 1000 },
+      ],
+      ...([INSTAGRAM, FACEBOOK].some(Boolean) && { sameAs: [INSTAGRAM, FACEBOOK].filter(Boolean) }),
+    },
+  ],
+};
+const geral = linkWhatsApp('Olá! Vim pelo site da Tatame Games.');
+---
+<Base {titulo} {descricao} {dados}>
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+  <header class="topo largura">
+    <a class="marca" href="/" aria-label={`${NOME}, início`}><Fragment set:html={logo} /><span>{NOME}</span></a>
+    <nav aria-label="Principal">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#regiao">Região</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section class="abertura largura">
+      <div>
+        <h1><em>Compra, venda e troca</em> de videogames usados em São Paulo</h1>
+        <p class="resumo">Consoles e jogos de PlayStation e Xbox em perfeito funcionamento, com entrega em mãos.</p>
+        <div class="acoes">
+          <a class="botao botao-zap" href={geral}><IconeWhatsApp />Chamar no WhatsApp</a>
+          <a class="botao botao-linha" href="#contato">Enviar mensagem</a>
+        </div>
+      </div>
+      <div class="arte" set:html={consoles} />
+    </section>
+
+    <section class="largura" aria-labelledby="t-acoes">
+      <h2 id="t-acoes">O que você quer fazer?</h2>
+      <ul class="tatame">
+        {acoes.map((a) => (
+          <li><a href={linkWhatsApp(a.msg)}>
+            <h3>{a.nome}</h3>
+            <p>{a.texto}</p>
+            <span class="chamada"><IconeWhatsApp />{a.chamada}</span>
+          </a></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="largura" aria-labelledby="t-produtos">
+      <h2 id="t-produtos">Consoles e jogos com que trabalhamos</h2>
+      <div class="produtos">
+        {PRODUTOS.map((p) => (
+          <div class={p.cor}>
+            <h3>{p.marca}</h3>
+            <ul>{p.itens.map((i) => <li>{i}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <p>Todos usados e em perfeito funcionamento. Não trabalhamos com produtos com defeito.</p>
+    </section>
+
+    <section id="como-funciona" class="largura" aria-labelledby="t-como">
+      <h2 id="t-como">Como funciona</h2>
+      <ol class="passos">
+        {passos.map(([nome, texto], i) => (
+          <li>
+            <div class="faixa" aria-hidden="true"><span>{Array.from({ length: i + 1 }, () => <i />)}</span></div>
+            <h3>{i + 1}. {nome}</h3>
+            <p>{texto}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="regiao" class="regiao largura" aria-labelledby="t-regiao">
+      <div>
+        <h2 id="t-regiao">Entrega em mãos em São Paulo e até {RAIO_KM} km da capital</h2>
+        <p>O atendimento é online e a entrega é pessoal. Atendemos toda a cidade de São Paulo e municípios próximos, como {cidades.join(', ')} e outros dentro do raio.</p>
+        <a class="botao botao-linha" href={linkWhatsApp('Olá! Vocês entregam na minha região? Estou em: ')}><IconeWhatsApp />Consultar minha região</a>
+      </div>
+      <svg class="mapa" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label={`Raio de entrega de ${RAIO_KM} km a partir da cidade de São Paulo`}>
+        <circle cx="160" cy="160" r="150" fill="#0c2138" stroke="#5fe0ff" stroke-width="3" />
+        <circle cx="160" cy="160" r="62" fill="#12708f" />
+        <path d="M222 160h85" stroke="#ffc933" stroke-width="4" />
+        <text x="160" y="154" text-anchor="middle">São Paulo</text>
+        <text x="160" y="180" text-anchor="middle">capital</text>
+        <text x="265" y="148" text-anchor="middle" class="km">{RAIO_KM} km</text>
+      </svg>
+    </section>
+
+    <section id="duvidas" class="largura" aria-labelledby="t-duvidas">
+      <h2 id="t-duvidas">Dúvidas frequentes</h2>
+      {duvidas.map(([p, r]) => <details><summary>{p}</summary><p>{r}</p></details>)}
+    </section>
+
+    <section id="contato" class="contato largura" aria-labelledby="t-contato">
+      <div>
+        <h2 id="t-contato">Fale com a {NOME}</h2>
+        <p>O WhatsApp é o caminho mais direto. Se preferir, escreva por email ou preencha o formulário.</p>
+        <p class="canais">
+          <a href={geral}><IconeWhatsApp />{TELEFONE_VISIVEL}</a>
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        </p>
+      </div>
+      <Formulario />
+    </section>
+  </main>
+
+  <footer>
+    <div class="faixa" aria-hidden="true"><span><i /></span></div>
+    <div class="largura">
+      <p class="lema">Conectando você aos melhores consoles</p>
+      {(INSTAGRAM || FACEBOOK) && (
+        <p class="redes">
+          {INSTAGRAM && <a href={INSTAGRAM}>Instagram</a>}
+          {FACEBOOK && <a href={FACEBOOK}>Facebook</a>}
+        </p>
+      )}
+      <p class="nota">{NOME} é um negócio independente, sem vínculo com a Sony ou a Microsoft. PlayStation e Xbox são marcas de seus respectivos donos.</p>
+    </div>
+  </footer>
+
+  <a class="zap-fixo" href={geral} aria-label="Chamar no WhatsApp"><IconeWhatsApp /></a>
+</Base>

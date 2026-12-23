@@ -1,0 +1,73 @@
+---
+import { EMAIL, NOME, WEB3FORMS_KEY } from '../config';
+if (!WEB3FORMS_KEY) console.warn('\n[aviso] WEB3FORMS_KEY está vazia em src/config.ts: o formulário vai abrir o app de email do visitante.\n');
+---
+<form
+  id="formulario"
+  action={WEB3FORMS_KEY ? 'https://api.web3forms.com/submit' : `mailto:${EMAIL}`}
+  method="post"
+  enctype={WEB3FORMS_KEY ? undefined : 'text/plain'}
+  data-email={EMAIL}
+  data-direto={WEB3FORMS_KEY ? '' : undefined}
+>
+  {WEB3FORMS_KEY && (
+    <Fragment>
+      <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
+      <input type="hidden" name="subject" value={`Novo contato pelo site ${NOME}`} />
+      <input type="hidden" name="from_name" value={`Site ${NOME}`} />
+      <input type="checkbox" name="botcheck" class="isca" tabindex="-1" aria-hidden="true" />
+    </Fragment>
+  )}
+  <label for="nome">Seu nome</label>
+  <input id="nome" name="Nome" autocomplete="name" maxlength="80" required />
+
+  <label for="resposta">WhatsApp ou email para resposta</label>
+  <input id="resposta" name="Contato" maxlength="120" required />
+
+  <label for="interesse">O que você quer fazer?</label>
+  <select id="interesse" name="Interesse">
+    <option>Vender</option>
+    <option>Comprar</option>
+    <option>Trocar</option>
+    <option>Tirar uma dúvida</option>
+  </select>
+
+  <label for="mensagem">Mensagem</label>
+  <textarea id="mensagem" name="Mensagem" rows="5" maxlength="2000" required placeholder="Ex.: tenho um PS4 com dois jogos e quero trocar por um PS5"></textarea>
+
+  <button class="botao botao-amarelo" type="submit">Enviar mensagem</button>
+  <p id="aviso" role="status"></p>
+  <p class="nota">Usamos seus dados apenas para responder ao seu contato.</p>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#formulario')!;
+  const aviso = document.querySelector<HTMLElement>('#aviso')!;
+  const botao = form.querySelector('button')!;
+  const email = form.dataset.email!;
+
+  form.addEventListener('submit', async (evento) => {
+    evento.preventDefault();
+    const dados = new FormData(form);
+
+    if (!('direto' in form.dataset)) {
+      const corpo = [...dados].map(([campo, valor]) => `${campo}: ${valor}`).join('\n');
+      location.href = `mailto:${email}?subject=${encodeURIComponent('Contato pelo site')}&body=${encodeURIComponent(corpo)}`;
+      aviso.textContent = `Conclua o envio no seu app de email. Se ele não abrir, escreva para ${email}.`;
+      return;
+    }
+
+    botao.disabled = true;
+    aviso.textContent = 'Enviando…';
+    try {
+      const resposta = await fetch(form.action, { method: 'POST', body: dados, headers: { Accept: 'application/json' } });
+      if (!resposta.ok) throw new Error(String(resposta.status));
+      form.reset();
+      aviso.textContent = 'Mensagem enviada. Vamos responder pelo contato que você informou.';
+    } catch {
+      aviso.textContent = `A mensagem não foi enviada. Tente de novo, chame no WhatsApp ou escreva para ${email}.`;
+    } finally {
+      botao.disabled = false;
+    }
+  });
+</script>

@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { NOME } from '../config';
+---
+<Base titulo={`Página não encontrada | ${NOME}`} descricao="Esta página não existe." indexar={false}>
+  <main class="largura vazio">
+    <h1>Página não encontrada</h1>
+    <p>O endereço pode ter mudado ou sido digitado errado.</p>
+    <a class="botao botao-amarelo" href="/">Ir para o início</a>
+  </main>
+</Base>
