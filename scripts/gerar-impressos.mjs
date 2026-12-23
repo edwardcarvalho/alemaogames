@@ -54,7 +54,7 @@ const LEMA = 'VENDA  •  TROCA  •  COMPRA';
 const S = 30; // sangria de 3 mm
 const pecas = [
   {
-    nome: 'adesivo-redondo-8cm', w: 860, h: 860, sangria: S,
+    nome: 'adesivo-redondo-8cm', w: 860, h: 860, sangria: S, faca: true,
     corte: `<circle cx="430" cy="430" r="400"/>`,
     arte: `<rect width="860" height="860" fill="${NOITE}"/>${encaixar(logo, 315, 82, 230, 230)}
       ${centro('TATAME GAMES', 430, 418, 122, BRANCO)}${centro(LEMA, 430, 484, 52, AMARELO)}
@@ -91,28 +91,28 @@ const pecas = [
 ];
 
 const PT = 72 / 254; // décimos de mm para pontos
-for (const { nome, w, h, sangria, corte, arte, umaCor } of pecas) {
+for (const { nome, w, h, sangria, corte, arte, umaCor, faca } of pecas) {
   const svg = (dentro, [lw, lh]) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${lw}" height="${lh}">${dentro}</svg>`;
   const tamanho = [w * PT, h * PT];
-  const pdf = new PDFDocument({ size: tamanho, margin: 0, autoFirstPage: false, info: { Title: `Tatame Games: ${nome}` } });
-  const arquivo = pdf.pipe(createWriteStream(caminho(`${pasta}/${nome}.pdf`)));
-  const pagina = (conteudo, cor) => {
-    pdf.addPage({ size: tamanho, margin: 0 });
+  const gerarPdf = async (sufixo, conteudo, cor) => {
+    const pdf = new PDFDocument({ size: tamanho, margin: 0, info: { Title: `Tatame Games: ${nome}${sufixo}` } });
+    const arquivo = pdf.pipe(createWriteStream(caminho(`${pasta}/${nome}${sufixo}.pdf`)));
     const s = sangria * PT;
     pdf.page.dictionary.data.TrimBox = [s, s, tamanho[0] - s, tamanho[1] - s];
     pdf.page.dictionary.data.BleedBox = [0, 0, ...tamanho];
     svgParaPdf(pdf, svg(conteudo, tamanho), 0, 0, { assumePt: true, colorCallback: (c) => c && [cor(c[0]), c[1]] });
+    pdf.end();
+    await finished(arquivo);
   };
-  pagina(arte, (rgb) => {
+  await gerarPdf('', arte, (rgb) => {
     if (umaCor) return [0, 0, 0, 100];
     const cmyk = CMYK[rgb.join(',')];
     if (!cmyk) throw new Error(`Cor sem CMYK definido: ${rgb}`);
     return cmyk;
   });
-  // Página 2: linha de corte (faca), separada para não ser impressa por engano
-  if (corte) pagina(`<g fill="none" stroke="#ff00ff" stroke-width="2">${corte}</g>`, () => [0, 100, 0, 0]);
-  pdf.end();
-  await finished(arquivo);
+  // Linha de corte (faca) em arquivo próprio. Só para formatos que não são retangulares:
+  // nos retangulares, a medida de corte (TrimBox) já basta.
+  if (faca) await gerarPdf('-linha-de-corte', `<g fill="none" stroke="#ff00ff" stroke-width="2">${corte}</g>`, () => [0, 100, 0, 0]);
 
   // PNG já cortado no tamanho final
   const recorte = corte ? `<defs><clipPath id="c">${corte}</clipPath></defs><g clip-path="url(#c)">${arte}</g>` : arte;
