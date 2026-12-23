@@ -45,3 +45,27 @@ ${selo(804, '<path d="M32 60C18 44 11 35 11 25a21 21 0 0 1 42 0c0 10-7 19-21 35z
 <path d="M945 984v96M970 984v96M995 984v96" stroke="#fff" stroke-width="8"/>
 <path d="${iconeZap}" fill="#07111f" transform="translate(${xContato} 1008) scale(2)"/>${texto(TELEFONE_VISIVEL, xContato + 60, 1049, 48, '#07111f')}${texto(DOMINIO, xContato + 116 + larguraTelefone, 1049, 48, '#07111f')}</svg>`;
 await sharp(Buffer.from(arte)).png({ compressionLevel: 9 }).toFile(caminho('marca/arte-instagram.png'));
+
+// Post do Instagram (4:5) que anuncia a mudança de nome
+const pecasTatame = [0, 1, 2, 3, 4].flatMap((l) => [0, 1, 2, 3].map((c) => {
+  const [x, y] = [c * 270, l * 270];
+  return (l + c) % 2 ? `M${x} ${y}h270v270h-270zM${x + 135} ${y}v270` : `M${x} ${y}h270v270h-270zM${x} ${y + 135}h270`;
+})).join('');
+const mudanca = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+<defs>
+<radialGradient id="luz" cx="540" cy="520" r="760" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#12486a"/><stop offset=".55" stop-color="#0a2138"/><stop offset="1" stop-color="#07111f"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="735" x2="0" y2="865" gradientUnits="userSpaceOnUse"><stop offset=".35" stop-color="#fff"/><stop offset="1" stop-color="#8fe6ff"/></linearGradient>
+</defs>
+<rect width="1080" height="1350" fill="url(#luz)"/>
+<path d="${pecasTatame}" fill="none" stroke="#5fe0ff" stroke-width="3" opacity=".07"/>
+${centro('Trocamos de faixa!', 540, 158, 124, '#ffc933')}
+${centro('A Alemão Games agora é', 540, 252, 70, '#fff')}
+${encaixar(logo, 320, 268, 440, 440)}
+${centro('TATAME GAMES', 540, 860, 172, 'url(#metal)')}
+${centro('Mudou o nome. O jeito de atender continua o mesmo.', 540, 942, 47, '#5fe0ff')}
+${centro('VENDA  •  TROCA  •  COMPRA', 540, 1066, 70, '#ffc933')}
+${centro('Consoles e jogos seminovos', 540, 1126, 46, '#fff')}
+<rect y="1230" width="1080" height="120" fill="#ffc933"/><rect x="910" y="1230" width="120" height="120" fill="#07111f"/>
+<path d="M945 1230v120M970 1230v120M995 1230v120" stroke="#fff" stroke-width="8"/>
+<path d="${iconeZap}" fill="#07111f" transform="translate(${xContato} 1266) scale(2)"/>${texto(TELEFONE_VISIVEL, xContato + 60, 1307, 48, '#07111f')}${texto(DOMINIO, xContato + 116 + larguraTelefone, 1307, 48, '#07111f')}</svg>`;
+await sharp(Buffer.from(mudanca)).png({ compressionLevel: 9 }).toFile(caminho('marca/post-novo-nome.png'));
