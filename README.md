@@ -12,8 +12,14 @@ Telefone, email, redes sociais e produtos ficam em `src/config.ts`.
 
 ## Ativar o formulário
 
-Crie uma chave gratuita em https://web3forms.com com o email que vai receber as mensagens
-e cole em `WEB3FORMS_KEY`, em `src/config.ts`. Sem a chave, o formulário abre o app de email do visitante.
+Crie uma chave gratuita em https://web3forms.com com o email que vai receber as mensagens.
+A chave não fica no Git:
+
+- No computador: copie `.env.example` para `.env` e cole a chave em `WEB3FORMS_KEY`.
+- No Cloudflare: Worker → Settings → Build → Variables and secrets, com o mesmo nome.
+
+Sem a chave, o build falha de propósito, para não publicar um formulário que não envia.
+A chave continua visível no HTML do site publicado, porque é o navegador que envia o formulário.
 
 ## Publicar no Cloudflare Workers
 

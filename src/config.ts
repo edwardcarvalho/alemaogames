@@ -8,14 +8,6 @@ export const WHATSAPP = '5511934708189';
 /** Email mostrado no site. */
 export const EMAIL = 'contato.tatamegames@gmail.com';
 
-/**
- * Chave do Web3Forms, que entrega o formulário por email.
- * Crie em https://web3forms.com com o email que vai receber as mensagens.
- * A chave é pública por natureza, pode ficar no código.
- * Enquanto estiver vazia, o formulário abre o app de email do visitante.
- */
-export const WEB3FORMS_KEY = '15a0c0a9-1c7d-4963-a8f6-1801b61f0761';
-
 export const NOME = 'Tatame Games';
 export const SITE = 'https://tatamegames.com.br';
 export const RAIO_KM = 50;

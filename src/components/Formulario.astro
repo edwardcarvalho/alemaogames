@@ -1,6 +1,11 @@
 ---
-import { EMAIL, NOME, WEB3FORMS_KEY } from '../config';
-if (!WEB3FORMS_KEY) console.warn('\n[aviso] WEB3FORMS_KEY está vazia em src/config.ts: o formulário vai abrir o app de email do visitante.\n');
+import { EMAIL, NOME } from '../config';
+
+// Fica fora do Git: em .env no computador e nas variáveis de build no Cloudflare.
+const WEB3FORMS_KEY = import.meta.env.WEB3FORMS_KEY;
+if (!WEB3FORMS_KEY && import.meta.env.PROD) {
+  throw new Error('Falta a variável WEB3FORMS_KEY. Defina em .env ou nas variáveis de build do Cloudflare.');
+}
 ---
 <form
   id="formulario"
