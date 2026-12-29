@@ -1,9 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Formulario from '../components/Formulario.astro';
-import IconeFacebook from '../components/IconeFacebook.astro';
-import IconeInstagram from '../components/IconeInstagram.astro';
 import IconeWhatsApp from '../components/IconeWhatsApp.astro';
+import Redes from '../components/Redes.astro';
 import logo from '../assets/logo.svg?raw';
 import consoles from '../assets/consoles.svg?raw';
 import { CREDITO, EMAIL, FACEBOOK, INSTAGRAM, NOME, PRODUTOS, RAIO_KM, SITE, TELEFONE_VISIVEL, WHATSAPP, linkWhatsApp } from '../config';
@@ -57,6 +56,7 @@ const geral = linkWhatsApp('Olá! Vim pelo site da Tatame Games.');
       <a href="#duvidas">Dúvidas</a>
       <a href="#contato">Contato</a>
     </nav>
+    <Redes local="topo" />
   </header>
 
   <main id="conteudo">
@@ -149,12 +149,7 @@ const geral = linkWhatsApp('Olá! Vim pelo site da Tatame Games.');
     <div class="faixa" aria-hidden="true"><span><i /></span></div>
     <div class="largura">
       <p class="lema">Conectando você aos melhores consoles</p>
-      {(INSTAGRAM || FACEBOOK) && (
-        <p class="redes">
-          {INSTAGRAM && <a href={INSTAGRAM} aria-label={`Instagram da ${NOME}`}><IconeInstagram /></a>}
-          {FACEBOOK && <a href={FACEBOOK} aria-label={`Facebook da ${NOME}`}><IconeFacebook /></a>}
-        </p>
-      )}
+      <Redes local="rodape" />
       <p class="nota">{NOME} é um negócio independente, sem vínculo com a Sony ou a Microsoft. PlayStation e Xbox são marcas de seus respectivos donos.</p>
     </div>
     <p class="credito"><span lang="en">Powered by</span> {CREDITO.link ? <a href={CREDITO.link}>{CREDITO.nome}</a> : <strong>{CREDITO.nome}</strong>}</p>

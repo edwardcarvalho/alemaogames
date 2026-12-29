@@ -1,0 +1,14 @@
+---
+import IconeFacebook from './IconeFacebook.astro';
+import IconeInstagram from './IconeInstagram.astro';
+import { FACEBOOK, INSTAGRAM, NOME } from '../config';
+
+/** `local` diferencia o id do degradê, porque os ícones aparecem mais de uma vez na página. */
+const { local } = Astro.props as { local: 'topo' | 'rodape' };
+---
+{(INSTAGRAM || FACEBOOK) && (
+  <div class={`redes redes-${local}`}>
+    {INSTAGRAM && <a href={INSTAGRAM} aria-label={`Instagram da ${NOME}`}><IconeInstagram id={`ig-${local}`} /></a>}
+    {FACEBOOK && <a href={FACEBOOK} aria-label={`Facebook da ${NOME}`}><IconeFacebook /></a>}
+  </div>
+)}

@@ -119,9 +119,14 @@ footer .largura { display: grid; gap: .75rem; padding-block: 2rem; }
 /* Última linha da página; a altura deixa espaço para o botão fixo do WhatsApp */
 .credito { max-width: none; padding: 1.75rem 1rem calc(1.75rem + env(safe-area-inset-bottom)); border-top: 1px solid #1d3a56; text-align: center; font-size: .875rem; }
 .lema { color: #fff; font: 700 1.5rem/1.1 var(--titulo); }
-.redes { display: flex; gap: .875rem; margin-block: .25rem; }
-.redes a, .redes svg { display: block; width: 3rem; height: 3rem; }
-.redes a { border-radius: .75rem; }
+.redes { display: flex; }
+.redes a { display: grid; place-items: center; }
+.redes-rodape { gap: .875rem; margin-block: .25rem; }
+.redes-rodape svg { width: 3rem; height: 3rem; }
+/* Ícone pequeno com área de toque de 44 px; a margem alinha o desenho à borda da página */
+.redes-topo { margin-right: -.4375rem; }
+.redes-topo a { width: 2.75rem; height: 2.75rem; }
+.redes-topo svg { width: 1.875rem; height: 1.875rem; }
 .zap-fixo {
   position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 2;
   display: grid; place-items: center; width: 3.75rem; height: 3.75rem; border-radius: 50%;
@@ -132,7 +137,7 @@ footer .largura { display: grid; gap: .75rem; padding-block: 2rem; }
 
 @media (min-width: 30rem) { .acoes { display: flex; flex-wrap: wrap; } }
 @media (min-width: 48rem) {
-  nav { display: flex; }
+  nav { display: flex; margin-left: auto; margin-right: 1.25rem; }
   .abertura { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 2.5rem; padding-top: 2.5rem; }
   .tatame { grid-template-columns: 1fr 1.4fr; }
   .tatame li:first-child { grid-row: span 2; }
