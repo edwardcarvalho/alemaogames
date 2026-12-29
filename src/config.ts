@@ -13,8 +13,8 @@ export const SITE = 'https://tatamegames.com.br';
 export const RAIO_KM = 50;
 
 /** Links completos das redes sociais. Vazio = não aparece no site. */
-export const INSTAGRAM = '';
-export const FACEBOOK = '';
+export const INSTAGRAM = 'https://www.instagram.com/tatamegames_/';
+export const FACEBOOK = 'https://www.facebook.com/people/Tatame-games/61598348484805/';
 
 /** Crédito no rodapé. Com link vazio, aparece só o nome. */
 export const CREDITO = { nome: 'PrimeStudio', link: 'https://www.primestudio.pt/' };
