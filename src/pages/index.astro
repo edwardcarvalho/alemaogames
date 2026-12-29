@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Formulario from '../components/Formulario.astro';
+import IconeFacebook from '../components/IconeFacebook.astro';
+import IconeInstagram from '../components/IconeInstagram.astro';
 import IconeWhatsApp from '../components/IconeWhatsApp.astro';
 import logo from '../assets/logo.svg?raw';
 import consoles from '../assets/consoles.svg?raw';
@@ -149,8 +151,8 @@ const geral = linkWhatsApp('Olá! Vim pelo site da Tatame Games.');
       <p class="lema">Conectando você aos melhores consoles</p>
       {(INSTAGRAM || FACEBOOK) && (
         <p class="redes">
-          {INSTAGRAM && <a href={INSTAGRAM}>Instagram</a>}
-          {FACEBOOK && <a href={FACEBOOK}>Facebook</a>}
+          {INSTAGRAM && <a href={INSTAGRAM} aria-label={`Instagram da ${NOME}`}><IconeInstagram /></a>}
+          {FACEBOOK && <a href={FACEBOOK} aria-label={`Facebook da ${NOME}`}><IconeFacebook /></a>}
         </p>
       )}
       <p class="nota">{NOME} é um negócio independente, sem vínculo com a Sony ou a Microsoft. PlayStation e Xbox são marcas de seus respectivos donos.</p>
